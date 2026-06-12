@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>フォルダマネージャー</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- タイトルバー -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-drag">
+      <span class="titlebar-icon">🗂️</span>
+      <span class="titlebar-title">フォルダマネージャー</span>
+    </div>
+    <div class="titlebar-btns">
+      <button class="tb-btn tb-min" onclick="api.minimize()" title="最小化">─</button>
+      <button class="tb-btn tb-max" onclick="api.maximize()" title="最大化">□</button>
+      <button class="tb-btn tb-cls" onclick="api.close()"    title="閉じる">✕</button>
+    </div>
+  </div>
+
+  <!-- サイドバー -->
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">操作</div>
+        <button class="sidebar-btn primary" id="btn-add">
+          <span>＋</span> フォルダを追加
+        </button>
+        <button class="sidebar-btn" id="btn-open-hub">
+          <span>📂</span> 一覧フォルダを開く
+        </button>
+        <button class="sidebar-btn" id="btn-refresh">
+          <span>🔄</span> 更新
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">並び替え</div>
+        <div class="sort-group">
+          <button class="sort-btn active" data-sort="name">名前</button>
+          <button class="sort-btn" data-sort="mtime">更新日</button>
+          <button class="sort-btn" data-sort="total">ファイル数</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">フィルター</div>
+        <label class="filter-check">
+          <input type="checkbox" id="chk-pinned"/> ピン留めのみ
+        </label>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="folder-count" id="folder-count">0 フォルダ</div>
+      </div>
+    </aside>
+
+    <!-- メインエリア -->
+    <main class="main">
+      <!-- 検索バー -->
+      <div class="searchbar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="フォルダを検索..." autocomplete="off"/>
+        <button class="search-clear" id="search-clear">✕</button>
+      </div>
+
+      <!-- カードグリッド -->
+      <div class="grid" id="grid"></div>
+
+      <!-- 空状態 -->
+      <div class="empty" id="empty" hidden>
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">フォルダが見つかりません</div>
+        <div class="empty-sub">「フォルダを追加」から追加するか、検索ワードを変えてみてください</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- モーダル: メモ・リネーム -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" id="modal">
+      <div class="modal-title" id="modal-title"></div>
+      <input type="text" class="modal-input" id="modal-input"/>
+      <div class="modal-btns">
+        <button class="modal-btn cancel" id="modal-cancel">キャンセル</button>
+        <button class="modal-btn ok"     id="modal-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- カラーピッカーポップアップ -->
+  <div class="color-popup" id="color-popup" hidden>
+    <div class="color-popup-title">カードの色</div>
+    <div class="color-swatches" id="color-swatches"></div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

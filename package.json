@@ -1,0 +1,12 @@
+{
+  "name": "folder-manager",
+  "version": "1.0.0",
+  "description": "Beautiful folder manager",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
